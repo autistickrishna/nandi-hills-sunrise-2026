@@ -491,7 +491,7 @@
       </div>
       <h1>Nandi Hills Trip Planner</h1>
       <p class="hero-sub">
-        4:00 AM cab departure from Bengaluru to catch the <strong>6:38 AM sunrise</strong> — a simple tracker guide with live countdowns, route map, 4 vs 5 person budget layout, and packing checklist.
+        4:00 AM cab departure from <strong>Mojo Campus Kingsford, Shanti Nagar</strong> (~58 km) to catch the <strong>6:38 AM sunrise</strong> — simple tracker guide with live countdowns, route map, 4 vs 5 person budget layout, and packing checklist.
       </p>
       <div class="countdown-row">
         <div class="cd-box">
@@ -539,6 +539,7 @@
           <div class="field" style="max-width: 190px;">
             <label for="pickupArea">Bengaluru Pickup Area</label>
             <select id="pickupArea">
+              <option value="mojo_kingsford">Mojo Campus Kingsford, Shanti Nagar (~80 min)</option>
               <option value="mg_road">MG Road / Central (~75 min)</option>
               <option value="indiranagar">Indiranagar (~80 min)</option>
               <option value="koramangala">Koramangala (~90 min)</option>
@@ -555,7 +556,7 @@
           </div>
           <div class="field" style="max-width: 130px;">
             <label for="driveMins">Drive (mins)</label>
-            <input type="number" id="driveMins" min="40" max="150" value="75" />
+            <input type="number" id="driveMins" min="40" max="150" value="80" />
           </div>
           <div class="field" style="max-width: 210px;">
             <label for="breakfastStop">Breakfast Stop</label>
@@ -743,9 +744,10 @@
   <div class="toast" id="toast">Copied to clipboard!</div>
 
   <script>
-    const STORAGE_KEY = "nandi_hills_trip_v2_2026_12_25";
+    const STORAGE_KEY = "nandi_hills_trip_v3_2026_12_25";
 
     const PICKUP_AREAS = {
+      mojo_kingsford: { name: "Mojo Campus Kingsford, Shanti Nagar", lat: 12.9567, lng: 77.5997, mins: 80, query: "Mojo+Campus+Kingsford,+Shanti+Nagar,+Bengaluru" },
       mg_road: { name: "MG Road / Central", lat: 12.9756, lng: 77.6066, mins: 75 },
       indiranagar: { name: "Indiranagar", lat: 12.9719, lng: 77.6412, mins: 80 },
       koramangala: { name: "Koramangala", lat: 12.9352, lng: 77.6245, mins: 90 },
@@ -767,9 +769,9 @@
     ];
 
     const DEFAULT_STATE = {
-      pickupArea: "mg_road",
+      pickupArea: "mojo_kingsford",
       pickupTime: "04:00",
-      driveMins: 75,
+      driveMins: 80,
       breakfastStop: "Indian Paratha Company (Devanahalli)",
       doneSteps: {},
       checkedItems: {},
@@ -778,7 +780,7 @@
       cabDriver: "",
       cabPhone: "",
       cabNumber: "",
-      pickupLocation: ""
+      pickupLocation: "Mojo Campus Kingsford, Shanti Nagar"
     };
 
     const PACK_ITEMS = [
@@ -931,14 +933,15 @@
 
     /* MAP */
     function initOrUpdateMap() {
-      const area = PICKUP_AREAS[state.pickupArea] || PICKUP_AREAS.mg_road;
+      const area = PICKUP_AREAS[state.pickupArea] || PICKUP_AREAS.mojo_kingsford;
+      const originParam = area.query || `${area.lat},${area.lng}`;
       const allStops = [
-        { id: "pickup", name: `Pickup: ${area.name}`, lat: area.lat, lng: area.lng, desc: `Depart at ${fmtMins(parseHHMM(state.pickupTime))} (~${state.driveMins} min to base).` },
+        { id: "pickup", name: `Pickup: ${area.name}`, lat: area.lat, lng: area.lng, desc: `Depart at ${fmtMins(parseHHMM(state.pickupTime))} (~${state.driveMins} min, ~58 km to base).`, query: area.query },
         ...FIXED_STOPS
       ];
 
       document.getElementById("fullRouteLink").href =
-        `https://www.google.com/maps/dir/?api=1&origin=${area.lat},${area.lng}&destination=13.3702,77.6835&waypoints=13.3827,77.6845|13.2683,77.7215&travelmode=driving`;
+        `https://www.google.com/maps/dir/?api=1&origin=${originParam}&destination=13.3702,77.6835&waypoints=13.3827,77.6845|13.2683,77.7215&travelmode=driving`;
 
       const grid = document.getElementById("stopsGrid");
       grid.innerHTML = "";
@@ -950,7 +953,7 @@
           <p>${s.desc}</p>
           <div class="stop-actions">
             <button class="stop-link" data-idx="${idx}">Focus Pin</button>
-            <a class="stop-link" href="https://www.google.com/maps/search/?api=1&query=${s.lat},${s.lng}" target="_blank" rel="noopener">↗ Google Maps</a>
+            <a class="stop-link" href="https://www.google.com/maps/search/?api=1&query=${s.query || `${s.lat},${s.lng}`}" target="_blank" rel="noopener">↗ Google Maps</a>
           </div>
         `;
         card.querySelector("button").addEventListener("click", () => {
