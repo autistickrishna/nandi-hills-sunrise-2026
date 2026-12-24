@@ -535,29 +535,11 @@
     <!-- TIMELINE TAB -->
     <section id="tab-itinerary" class="panel active">
       <div class="card">
-        <div class="controls-bar">
-          <div class="field" style="max-width: 240px;">
-            <label for="pickupArea">Pickup Location (Confirmed)</label>
-            <input type="text" id="pickupAreaLabel" value="Mojo Campus Kingsford, Shanti Nagar" readonly style="opacity:0.9;cursor:default;" />
-          </div>
-          <div class="field" style="max-width: 150px;">
-            <label for="pickupTime">Pickup Time</label>
-            <input type="time" id="pickupTime" value="04:00" />
-          </div>
-          <div class="field" style="max-width: 130px;">
-            <label for="driveMins">Drive (mins)</label>
-            <input type="number" id="driveMins" min="40" max="150" value="80" />
-          </div>
-          <div class="field" style="max-width: 210px;">
-            <label for="breakfastStop">Breakfast Stop</label>
-            <select id="breakfastStop">
-              <option value="Indian Paratha Company (Devanahalli)">Indian Paratha Company</option>
-              <option value="Nandi Upachar (Devanahalli)">Nandi Upachar</option>
-              <option value="Mayura Pine Top (Hilltop)">Mayura Pine Top (Hilltop)</option>
-              <option value="Skip / Back in Bengaluru">Skip / Back in Bengaluru</option>
-            </select>
-          </div>
-          <button class="btn-ghost" id="resetTimelineBtn">Reset</button>
+        <div style="display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;font-size:0.9rem;">
+          <div><span style="color:var(--muted);">Pickup:</span> <strong>Mojo Campus Kingsford, Shanti Nagar</strong></div>
+          <div><span style="color:var(--muted);">Depart:</span> <strong>4:00 AM</strong></div>
+          <div><span style="color:var(--muted);">Drive:</span> <strong>~80 min (~58 km)</strong></div>
+          <div><span style="color:var(--muted);">Breakfast:</span> <strong>Indian Paratha Company (Devanahalli)</strong></div>
         </div>
       </div>
 
@@ -567,6 +549,7 @@
           <div class="progress-wrap">
             <span id="progressText">0 / 12 done</span>
             <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+            <button class="btn-ghost" id="resetTimelineBtn" style="padding:5px 10px;font-size:0.78rem;">Reset</button>
           </div>
         </div>
         <div class="timeline" id="timeline"></div>
@@ -1016,9 +999,6 @@
 
     function bindInputs() {
       const bindings = [
-        ["pickupTime", () => { renderTimeline(); updateCountdowns(); initOrUpdateMap(); }],
-        ["driveMins", renderTimeline],
-        ["breakfastStop", renderTimeline],
         ["cabType", () => {}],
         ["cabDriver", () => {}],
         ["cabPhone", () => {}],
