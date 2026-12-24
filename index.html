@@ -587,7 +587,6 @@
               <th>Expense Item</th>
               <th>4 People (Sedan)</th>
               <th>5 People (SUV / Ertiga)</th>
-              <th>Paid?</th>
             </tr>
           </thead>
           <tbody>
@@ -595,43 +594,36 @@
               <td>Round-trip cab (est.)</td>
               <td>₹2,800 (₹700 ea)</td>
               <td>₹3,600 (₹720 ea)</td>
-              <td><input type="checkbox" class="step-check budget-track" data-bkey="cab" /></td>
             </tr>
             <tr>
               <td>NH-44 tolls</td>
               <td>₹220 (₹55 ea)</td>
               <td>₹220 (₹44 ea)</td>
-              <td><input type="checkbox" class="step-check budget-track" data-bkey="toll" /></td>
             </tr>
             <tr>
               <td>Car parking (holiday rate)</td>
               <td>₹100 (₹25 ea)</td>
               <td>₹100 (₹20 ea)</td>
-              <td><input type="checkbox" class="step-check budget-track" data-bkey="parking" /></td>
             </tr>
             <tr>
               <td>Gate entry (₹20/person)</td>
               <td>₹80 (₹20 ea)</td>
               <td>₹100 (₹20 ea)</td>
-              <td><input type="checkbox" class="step-check budget-track" data-bkey="entry" /></td>
             </tr>
             <tr>
               <td>Breakfast (₹300/person)</td>
               <td>₹1,200 (₹300 ea)</td>
               <td>₹1,500 (₹300 ea)</td>
-              <td><input type="checkbox" class="step-check budget-track" data-bkey="food" /></td>
             </tr>
             <tr class="total-row">
               <td>Total Group</td>
               <td>₹4,400</td>
               <td>₹5,520</td>
-              <td></td>
             </tr>
             <tr class="total-row">
               <td>Per Person</td>
               <td>₹1,100</td>
               <td>₹1,104</td>
-              <td></td>
             </tr>
           </tbody>
         </table>
@@ -1054,7 +1046,6 @@
     renderTimeline();
     renderChecklist("list-pack", PACK_ITEMS, "pack");
     renderChecklist("list-prep", PREP_ITEMS, "prep");
-    initBudgetTracker();
     updateCountdowns();
     setInterval(updateCountdowns, 1000);
   </script>
