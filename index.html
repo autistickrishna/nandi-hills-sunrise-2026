@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nandi Hills Sunrise Trip — Dec 25, 2026</title>
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+    crossorigin=""
+  />
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin=""
+  ></script>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --bg-card: rgba(18, 25, 45, 0.84);
+      --border: rgba(255, 255, 255, 0.11);
+      --text: #f3f5f9;
+      --muted: #9aa5bf;
+      --accent: #ff9d42;
+      --accent-2: #ff6b6b;
+      --gold: #ffd166;
+      --teal: #38bdf8;
+      --green: #34d399;
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at 50% -10%, #4b2c5e 0%, #1d1e42 35%, #0b1020 75%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+      padding-bottom: 64px;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 20px 16px;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      border-radius: 24px;
+      padding: 32px 26px 26px;
+      background: linear-gradient(155deg, #1b1740 0%, #5e2c52 46%, #d96b43 84%, #ffb85c 100%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      margin-bottom: 18px;
+    }
+
+    .hero-sun {
+      position: absolute;
+      right: -40px;
+      bottom: -80px;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 232, 163, 0.92) 0%, rgba(255, 157, 66, 0.42) 55%, transparent 75%);
+      pointer-events: none;
+    }
+
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      position: relative;
+      z-index: 1;
+      margin-bottom: 12px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(11, 16, 32, 0.48);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: var(--gold);
+    }
+
+    .btn-share {
+      background: rgba(11, 16, 32, 0.55);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-share:hover { background: rgba(11, 16, 32, 0.8); }
+
+    h1 {
+      font-size: clamp(1.85rem, 4.4vw, 2.75rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-sub {
+      color: rgba(255, 245, 230, 0.94);
+      font-size: 0.98rem;
+      max-width: 620px;
+      position: relative;
+      z-index: 1;
+      margin-bottom: 20px;
+    }
+
+    .countdown-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 10px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .cd-box {
+      background: rgba(11, 16, 32, 0.56);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+
+    .cd-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: rgba(255, 235, 205, 0.82);
+    }
+
+    .cd-value {
+      font-size: 1.28rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: #fff;
+      margin-top: 2px;
+    }
+
+    .cd-meta { font-size: 0.75rem; color: var(--gold); margin-top: 2px; }
+
+    /* Alert */
+    .alert {
+      background: rgba(255, 157, 66, 0.12);
+      border: 1px solid rgba(255, 157, 66, 0.35);
+      border-radius: var(--radius);
+      padding: 13px 16px;
+      margin-bottom: 18px;
+      font-size: 0.89rem;
+      color: #ffe4c4;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+    .alert strong { color: var(--gold); }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 18px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .tab-btn {
+      background: var(--bg-card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 10px 15px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.18s ease;
+    }
+    .tab-btn:hover { color: var(--text); border-color: rgba(255, 255, 255, 0.25); }
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #10131f;
+      border-color: transparent;
+    }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    /* Cards */
+    .card {
+      background: var(--bg-card);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 16px;
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .card-title { font-size: 1.08rem; font-weight: 700; }
+
+    /* Controls */
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: flex-end;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 135px;
+      flex: 1;
+    }
+
+    label {
+      font-size: 0.76rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    input, select {
+      background: rgba(11, 16, 32, 0.75);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text);
+      padding: 9px 11px;
+      font-size: 0.9rem;
+      font-family: inherit;
+    }
+    input:focus, select:focus { outline: none; border-color: var(--accent); }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-ghost:hover { background: rgba(255, 255, 255, 0.14); }
+
+    /* Group Size Toggle */
+    .toggle-group {
+      display: inline-flex;
+      gap: 8px;
+      background: rgba(11, 16, 32, 0.6);
+      padding: 5px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .toggle-btn {
+      background: transparent;
+      color: var(--muted);
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .toggle-btn.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #10131f;
+    }
+
+    /* Timeline */
+    .timeline { display: flex; flex-direction: column; gap: 9px; }
+
+    .step {
+      display: grid;
+      grid-template-columns: 92px 22px 1fr;
+      gap: 12px;
+      align-items: start;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(11, 16, 32, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .step.highlight {
+      background: rgba(255, 157, 66, 0.1);
+      border-color: rgba(255, 157, 66, 0.38);
+    }
+    .step.done { opacity: 0.56; }
+    .step.done .step-title { text-decoration: line-through; }
+
+    .step-time {
+      font-size: 0.9rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--gold);
+      padding-top: 2px;
+    }
+    .step-check { width: 19px; height: 19px; margin-top: 2px; accent-color: var(--green); cursor: pointer; }
+    .step-title { font-weight: 700; font-size: 0.95rem; display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+    .step-desc { font-size: 0.85rem; color: var(--muted); margin-top: 3px; }
+
+    .pill {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .pill-cab { background: rgba(56, 189, 248, 0.18); color: #7dd3fc; }
+    .pill-key { background: rgba(255, 157, 66, 0.22); color: #fdba74; }
+    .pill-food { background: rgba(52, 211, 153, 0.18); color: #6ee7b7; }
+    .pill-warn { background: rgba(255, 107, 107, 0.2); color: #fca5a5; }
+
+    .progress-wrap { display: flex; align-items: center; gap: 10px; font-size: 0.82rem; color: var(--muted); }
+    .progress-bar { width: 110px; height: 7px; background: rgba(255, 255, 255, 0.1); border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--green)); width: 0%; transition: width 0.25s ease; }
+
+    /* Map */
+    #map {
+      height: 410px;
+      width: 100%;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      z-index: 1;
+    }
+
+    .stops-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .stop-card {
+      background: rgba(11, 16, 32, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .stop-card h4 { font-size: 0.92rem; color: #fff; }
+    .stop-card p { font-size: 0.8rem; color: var(--muted); }
+    .stop-actions { display: flex; gap: 8px; margin-top: auto; padding-top: 4px; }
+    .stop-link {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--teal);
+      text-decoration: none;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      padding: 4px 9px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .stop-link:hover { background: rgba(56, 189, 248, 0.22); }
+
+    /* Budget & Settlement */
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+    .total-box { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 14px; }
+    .metric {
+      background: rgba(11, 16, 32, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px;
+    }
+    .metric-label { font-size: 0.75rem; color: var(--muted); }
+    .metric-val { font-size: 1.42rem; font-weight: 800; color: var(--gold); margin-top: 2px; }
+
+    .payer-row {
+      display: grid;
+      grid-template-columns: 1fr 120px;
+      gap: 10px;
+      margin-bottom: 8px;
+      align-items: center;
+    }
+
+    .settle-list { list-style: none; display: grid; gap: 8px; margin-top: 10px; }
+    .settle-list li {
+      background: rgba(52, 211, 153, 0.1);
+      border: 1px solid rgba(52, 211, 153, 0.28);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.88rem;
+      color: #d1fae5;
+    }
+
+    /* Checklists */
+    .checklist-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(11, 16, 32, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+    .checklist-item input { margin-top: 3px; accent-color: var(--accent); cursor: pointer; }
+    .checklist-item span { font-size: 0.88rem; }
+    .checklist-item.checked span { text-decoration: line-through; color: var(--muted); }
+
+    .tips { list-style: none; display: grid; gap: 9px; }
+    .tips li {
+      background: rgba(11, 16, 32, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 10px;
+      padding: 10px 13px;
+      font-size: 0.87rem;
+      color: #dbe3f2;
+    }
+    .tips li strong { color: var(--gold); }
+
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      margin-top: 8px;
+    }
+    .compare-table th, .compare-table td {
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .compare-table th { color: var(--muted); font-weight: 600; font-size: 0.78rem; text-transform: uppercase; }
+    .compare-table tr.total-row td { font-weight: 800; color: var(--gold); border-bottom: none; }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #10b981;
+      color: #062118;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 10px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.25s ease;
+      pointer-events: none;
+      z-index: 9999;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 600px) {
+      .hero { padding: 22px 16px; }
+      .step { grid-template-columns: 74px 20px 1fr; gap: 8px; padding: 10px; }
+      #map { height: 320px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="hero-sun"></div>
+      <div class="hero-top">
+        <div class="badge">☀️ Friday, Dec 25, 2026 • Christmas Sunrise Run</div>
+        <button class="btn-share" id="shareBtn">📋 Copy WhatsApp Summary</button>
+      </div>
+      <h1>Nandi Hills Trip Planner</h1>
+      <p class="hero-sub">
+        4:00 AM cab departure from Bengaluru to catch the <strong>6:38 AM sunrise</strong> — a simple tracker guide with live countdowns, route map, 4 vs 5 person budget layout, and packing checklist.
+      </p>
+      <div class="countdown-row">
+        <div class="cd-box">
+          <div class="cd-label">Cab Pickup</div>
+          <div class="cd-value" id="cd-pickup">--:--:--</div>
+          <div class="cd-meta" id="cd-pickup-meta">Target 4:00 AM</div>
+        </div>
+        <div class="cd-box">
+          <div class="cd-label">Entry Gate Opens</div>
+          <div class="cd-value" id="cd-gate">--:--:--</div>
+          <div class="cd-meta">6:00 AM sharp (on-spot tickets)</div>
+        </div>
+        <div class="cd-box">
+          <div class="cd-label">First Light</div>
+          <div class="cd-value" id="cd-twilight">--:--:--</div>
+          <div class="cd-meta">~6:15 AM civil twilight</div>
+        </div>
+        <div class="cd-box">
+          <div class="cd-label">Sunrise Peak</div>
+          <div class="cd-value" id="cd-sunrise">--:--:--</div>
+          <div class="cd-meta">~6:38 AM on Dec 25</div>
+        </div>
+      </div>
+    </header>
+
+    <div class="alert">
+      <div>⚠️</div>
+      <div>
+        <strong>Christmas Day Alert (Dec 25):</strong> Gates open strictly at <strong>6:00 AM</strong> — no night entry is allowed. Reaching the base checkpost by <strong>5:15–5:30 AM</strong> keeps you near the front of the queue. Carry <strong>steel/reusable water bottles</strong> (single-use plastic is banned) and keep a round-trip cab confirmed.
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="itinerary">🕒 Timeline</button>
+      <button class="tab-btn" data-tab="map">🗺️ Route Map</button>
+      <button class="tab-btn" data-tab="budget">💸 Budget Guide</button>
+      <button class="tab-btn" data-tab="checklist">🎒 Packing & Rules</button>
+      <button class="tab-btn" data-tab="cab">🚕 Cab Info</button>
+    </div>
+
+    <!-- TIMELINE TAB -->
+    <section id="tab-itinerary" class="panel active">
+      <div class="card">
+        <div class="controls-bar">
+          <div class="field" style="max-width: 190px;">
+            <label for="pickupArea">Bengaluru Pickup Area</label>
+            <select id="pickupArea">
+              <option value="mg_road">MG Road / Central (~75 min)</option>
+              <option value="indiranagar">Indiranagar (~80 min)</option>
+              <option value="koramangala">Koramangala (~90 min)</option>
+              <option value="hsr">HSR Layout (~95 min)</option>
+              <option value="electronic_city">Electronic City (~110 min)</option>
+              <option value="whitefield">Whitefield (~85 min)</option>
+              <option value="hebbal">Hebbal (~55 min)</option>
+              <option value="malleshwaram">Malleshwaram (~70 min)</option>
+            </select>
+          </div>
+          <div class="field" style="max-width: 150px;">
+            <label for="pickupTime">Pickup Time</label>
+            <input type="time" id="pickupTime" value="04:00" />
+          </div>
+          <div class="field" style="max-width: 130px;">
+            <label for="driveMins">Drive (mins)</label>
+            <input type="number" id="driveMins" min="40" max="150" value="75" />
+          </div>
+          <div class="field" style="max-width: 210px;">
+            <label for="breakfastStop">Breakfast Stop</label>
+            <select id="breakfastStop">
+              <option value="Indian Paratha Company (Devanahalli)">Indian Paratha Company</option>
+              <option value="Nandi Upachar (Devanahalli)">Nandi Upachar</option>
+              <option value="Mayura Pine Top (Hilltop)">Mayura Pine Top (Hilltop)</option>
+              <option value="Skip / Back in Bengaluru">Skip / Back in Bengaluru</option>
+            </select>
+          </div>
+          <button class="btn-ghost" id="resetTimelineBtn">Reset</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Step-by-Step Timing</div>
+          <div class="progress-wrap">
+            <span id="progressText">0 / 12 done</span>
+            <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+          </div>
+        </div>
+        <div class="timeline" id="timeline"></div>
+      </div>
+    </section>
+
+    <!-- MAP TAB -->
+    <section id="tab-map" class="panel">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Interactive Route & Key Pins</div>
+            <div style="font-size:0.82rem;color:var(--muted);">Click any marker or card below to focus or open directly in Google Maps.</div>
+          </div>
+          <a class="stop-link" id="fullRouteLink" href="#" target="_blank" rel="noopener">↗ Open Full Route in Google Maps</a>
+        </div>
+        <div id="map"></div>
+        <div class="stops-grid" id="stopsGrid"></div>
+      </div>
+    </section>
+
+    <!-- BUDGET GUIDE TAB -->
+    <section id="tab-budget" class="panel">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Simple Budget Layout (4 vs 5 People)</div>
+            <div style="font-size:0.82rem;color:var(--muted);">Pre-decided cost guide — no calculator needed. Note: Sedans allow 4 passengers legally; if the 5th person joins, book an Ertiga/Innova.</div>
+          </div>
+        </div>
+
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>Expense Item</th>
+              <th>4 People (Sedan)</th>
+              <th>5 People (SUV / Ertiga)</th>
+              <th>Paid?</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Round-trip cab (est.)</td>
+              <td>₹2,800 (₹700 ea)</td>
+              <td>₹3,600 (₹720 ea)</td>
+              <td><input type="checkbox" class="step-check budget-track" data-bkey="cab" /></td>
+            </tr>
+            <tr>
+              <td>NH-44 tolls</td>
+              <td>₹220 (₹55 ea)</td>
+              <td>₹220 (₹44 ea)</td>
+              <td><input type="checkbox" class="step-check budget-track" data-bkey="toll" /></td>
+            </tr>
+            <tr>
+              <td>Car parking (holiday rate)</td>
+              <td>₹100 (₹25 ea)</td>
+              <td>₹100 (₹20 ea)</td>
+              <td><input type="checkbox" class="step-check budget-track" data-bkey="parking" /></td>
+            </tr>
+            <tr>
+              <td>Gate entry (₹20/person)</td>
+              <td>₹80 (₹20 ea)</td>
+              <td>₹100 (₹20 ea)</td>
+              <td><input type="checkbox" class="step-check budget-track" data-bkey="entry" /></td>
+            </tr>
+            <tr>
+              <td>Breakfast (₹300/person)</td>
+              <td>₹1,200 (₹300 ea)</td>
+              <td>₹1,500 (₹300 ea)</td>
+              <td><input type="checkbox" class="step-check budget-track" data-bkey="food" /></td>
+            </tr>
+            <tr class="total-row">
+              <td>Total Group</td>
+              <td>₹4,400</td>
+              <td>₹5,520</td>
+              <td></td>
+            </tr>
+            <tr class="total-row">
+              <td>Per Person</td>
+              <td>₹1,100</td>
+              <td>₹1,104</td>
+              <td></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <div class="card-title" style="margin-bottom:10px;">Payment Tips</div>
+        <ul class="tips">
+          <li><strong>Carry ₹200–₹500 cash</strong> per group for quick entry &amp; parking payment at the 6:00 AM gate checkpost (backup to UPI if signal is slow).</li>
+          <li><strong>Confirm extra charges upfront</strong> with the cab driver — tolls (~₹220) and hilltop parking (~₹100) are usually paid on top of the base fare.</li>
+          <li><strong>Keep it simple:</strong> Have one person pay the cab &amp; tolls, another cover breakfast, and settle the difference once you're back in Bengaluru.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- CHECKLIST TAB -->
+    <section id="tab-checklist" class="panel">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header"><div class="card-title">Essentials to Pack</div></div>
+          <div id="list-pack"></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div class="card-title">Tonight & 3:20 AM Prep</div></div>
+          <div id="list-prep"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><div class="card-title">Key Gate Rules & Safety Notes</div></div>
+        <ul class="tips">
+          <li><strong>On-spot tickets only:</strong> There is no official online portal for day-entry tickets. Adults ~₹10–20/person, car parking ~₹60–100 (weekend/holiday rate). Keep cash + UPI ready.</li>
+          <li><strong>Strict anti-plastic check:</strong> Single-use plastic water bottles and carry bags are banned and checked at the base. Use steel or reusable bottles.</li>
+          <li><strong>Monkey alert:</strong> Keep snacks zipped inside bags, never carry open food packets in your hand, and roll up cab windows when parked.</li>
+          <li><strong>Dress warm:</strong> Early-morning hilltop winds feel cold (~12–15°C). Wear layers, closed shoes, and consider a beanie/scarf.</li>
+          <li><strong>Return cab reliability:</strong> Uber/Ola pickups from the hilltop are unreliable. Book a round-trip cab with waiting charges confirmed upfront.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- CAB INFO TAB -->
+    <section id="tab-cab" class="panel">
+      <div class="card">
+        <div class="card-header"><div class="card-title">Saved Cab & Driver Details</div></div>
+        <div class="controls-bar">
+          <div class="field">
+            <label for="cabType">Vehicle Type</label>
+            <select id="cabType">
+              <option value="Sedan (Dzire / Etios) — 4 pax max">Sedan (Dzire / Etios) — 4 pax</option>
+              <option value="SUV (Ertiga / Innova) — 5-7 pax">SUV (Ertiga / Innova) — 5–7 pax</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="cabDriver">Driver Name</label>
+            <input type="text" id="cabDriver" placeholder="e.g. Ramesh" />
+          </div>
+          <div class="field">
+            <label for="cabPhone">Driver Phone</label>
+            <input type="tel" id="cabPhone" placeholder="e.g. +91 98xxx xxxxx" />
+          </div>
+          <div class="field">
+            <label for="cabNumber">Vehicle Number</label>
+            <input type="text" id="cabNumber" placeholder="e.g. KA 01 AB 1234" />
+          </div>
+          <div class="field">
+            <label for="pickupLocation">Exact Pickup Spot / Landmark</label>
+            <input type="text" id="pickupLocation" placeholder="e.g. Main Gate / Metro Station" />
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title" style="margin-bottom:10px;">Quick Questions to Confirm with the Driver</div>
+        <ul class="tips">
+          <li><strong>Round-trip + waiting time:</strong> Confirm total hours included (usually 8 hrs / 80–160 km package) so you aren't rushed at sunrise or breakfast.</li>
+          <li><strong>Tolls & parking:</strong> Ask whether NH-44 tolls (~₹220) and Nandi Hills parking (~₹100) are extra or included.</li>
+          <li><strong>Early morning buffer:</strong> Confirm pickup at <strong>3:50 AM</strong> so you roll out sharply at 4:00 AM.</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast">Copied to clipboard!</div>
+
+  <script>
+    const STORAGE_KEY = "nandi_hills_trip_v2_2026_12_25";
+
+    const PICKUP_AREAS = {
+      mg_road: { name: "MG Road / Central", lat: 12.9756, lng: 77.6066, mins: 75 },
+      indiranagar: { name: "Indiranagar", lat: 12.9719, lng: 77.6412, mins: 80 },
+      koramangala: { name: "Koramangala", lat: 12.9352, lng: 77.6245, mins: 90 },
+      hsr: { name: "HSR Layout", lat: 12.9121, lng: 77.6446, mins: 95 },
+      electronic_city: { name: "Electronic City", lat: 12.8399, lng: 77.6770, mins: 110 },
+      whitefield: { name: "Whitefield", lat: 12.9698, lng: 77.7499, mins: 85 },
+      hebbal: { name: "Hebbal", lat: 13.0358, lng: 77.5970, mins: 55 },
+      malleshwaram: { name: "Malleshwaram", lat: 13.0031, lng: 77.5643, mins: 70 }
+    };
+
+    const FIXED_STOPS = [
+      { id: "toll", name: "Sadahalli / NH-44 Toll", lat: 13.1972, lng: 77.6483, desc: "Airport Road expressway toll — keep FASTag/cash ready." },
+      { id: "base", name: "Nandi Hills Base Checkpost", lat: 13.3827, lng: 77.6845, desc: "Gate opens strictly at 6:00 AM. On-spot tickets & plastic check." },
+      { id: "parking", name: "Summit Parking Area", lat: 13.3720, lng: 77.6824, desc: "Roll up windows (monkeys!) and remember your spot." },
+      { id: "sunrise", name: "Sunrise Viewpoint", lat: 13.3702, lng: 77.6835, desc: "First light ~6:15 AM, Sunrise peak ~6:38 AM." },
+      { id: "tipu", name: "Tipu's Drop", lat: 13.3688, lng: 77.6868, desc: "Famous cliffside viewpoint — best right after sunrise." },
+      { id: "ipc", name: "Indian Paratha Company", lat: 13.2683, lng: 77.7215, desc: "Popular breakfast stop on NH-44 near Devanahalli." },
+      { id: "nandi_upachar", name: "Nandi Upachar (Devanahalli)", lat: 13.2371, lng: 77.7056, desc: "Classic South Indian breakfast & filter coffee stop." }
+    ];
+
+    const DEFAULT_STATE = {
+      pickupArea: "mg_road",
+      pickupTime: "04:00",
+      driveMins: 75,
+      breakfastStop: "Indian Paratha Company (Devanahalli)",
+      doneSteps: {},
+      checkedItems: {},
+      budgetPaid: {},
+      cabType: "Sedan (Dzire / Etios) — 4 pax max",
+      cabDriver: "",
+      cabPhone: "",
+      cabNumber: "",
+      pickupLocation: ""
+    };
+
+    const PACK_ITEMS = [
+      "Warm jacket / hoodie + extra layer (12–15°C at summit)",
+      "Reusable steel water bottle (no single-use plastic)",
+      "Phone + fully charged power bank",
+      "Cash (₹200–₹500) + UPI for on-spot gate & parking fees",
+      "Sunglasses, scarf/beanie & moisturizer for wind",
+      "Light dry snacks (zipped inside bag, away from monkeys)",
+      "Valid photo ID & closed-toe walking shoes"
+    ];
+
+    const PREP_ITEMS = [
+      "Confirm round-trip cab booking & waiting charges",
+      "Share driver number & pickup pin in group chat",
+      "Set alarms: 3:15 AM & 3:25 AM",
+      "Download offline Google Maps for Nandi Hills",
+      "Be downstairs 10 min before pickup (3:50 AM)",
+      "Pack bags tonight so you roll out sharp at 4:00 AM"
+    ];
+
+    let state = loadState();
+    let map, routeLine, markers = [];
+
+    function loadState() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+        return { ...DEFAULT_STATE, ...saved, budgetPaid: saved.budgetPaid || {} };
+      } catch {
+        return { ...DEFAULT_STATE };
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2200);
+    }
+
+    function parseHHMM(str) {
+      const [h, m] = (str || "04:00").split(":").map(Number);
+      return h * 60 + m;
+    }
+
+    function fmtMins(totalMins) {
+      const wrapped = ((totalMins % 1440) + 1440) % 1440;
+      const h24 = Math.floor(wrapped / 60);
+      const m = wrapped % 60;
+      const ampm = h24 >= 12 ? "PM" : "AM";
+      const h12 = h24 % 12 || 12;
+      return `${h12}:${String(m).padStart(2, "0")} ${ampm}`;
+    }
+
+    function getTargetDate(hhmm) {
+      const [h, m] = hhmm.split(":").map(Number);
+      const d = new Date("2026-12-25T00:00:00+05:30");
+      d.setHours(h, m, 0, 0);
+      return d;
+    }
+
+    function formatCountdown(targetDate) {
+      const diff = targetDate.getTime() - Date.now();
+      if (diff <= 0) return "Now / Passed";
+      const totalSec = Math.floor(diff / 1000);
+      const hrs = Math.floor(totalSec / 3600);
+      const mins = Math.floor((totalSec % 3600) / 60);
+      const secs = totalSec % 60;
+      return `${String(hrs).padStart(2, "0")}h ${String(mins).padStart(2, "0")}m ${String(secs).padStart(2, "0")}s`;
+    }
+
+    function updateCountdowns() {
+      const pickupDate = getTargetDate(state.pickupTime);
+      document.getElementById("cd-pickup").textContent = formatCountdown(pickupDate);
+      document.getElementById("cd-pickup-meta").textContent = `Target ${fmtMins(parseHHMM(state.pickupTime))}`;
+      document.getElementById("cd-gate").textContent = formatCountdown(getTargetDate("06:00"));
+      document.getElementById("cd-twilight").textContent = formatCountdown(getTargetDate("06:15"));
+      document.getElementById("cd-sunrise").textContent = formatCountdown(getTargetDate("06:38"));
+    }
+
+    function buildSteps() {
+      const pickup = parseHHMM(state.pickupTime);
+      const drive = Math.max(40, Math.min(150, Number(state.driveMins) || 75));
+      const baseArrival = pickup + drive;
+      const gateOpen = 6 * 60;
+      const summitStart = Math.max(gateOpen, baseArrival) + 20;
+      const earlyQueue = baseArrival <= 5 * 60 + 35;
+      const areaName = PICKUP_AREAS[state.pickupArea]?.name || "Bengaluru";
+
+      return [
+        { id: "wake", time: fmtMins(pickup - 40), title: "Wake Up & Prep", desc: "Layer up, grab steel bottles, power bank & cash/UPI." },
+        { id: "pickup", time: fmtMins(pickup), title: `Cab Pickup (${areaName})`, desc: "Confirm round-trip fare, tolls & waiting charges before starting.", pill: { text: "Cab", cls: "pill-cab" }, highlight: true },
+        { id: "highway", time: fmtMins(pickup + Math.round(drive * 0.45)), title: "NH-44 Highway Cruise", desc: "Airport Road expressway. Optional quick chai/washroom stop near Hebbal–Yelahanka." },
+        {
+          id: "base",
+          time: fmtMins(baseArrival),
+          title: "Nandi Hills Base Checkpost",
+          desc: earlyQueue ? "Great timing! You'll be well ahead of the Christmas Day rush." : "Tight arrival — expect a longer checkpost queue. Consider leaving earlier.",
+          pill: earlyQueue ? { text: "On Time", cls: "pill-key" } : { text: "Tight", cls: "pill-warn" }
+        },
+        { id: "gate", time: "6:00 AM", title: "Gate Opens + On-Spot Tickets", desc: "Entry ~₹20/person + parking ~₹100. Careful driving up the hairpin bends.", pill: { text: "Gate", cls: "pill-key" }, highlight: true },
+        { id: "park", time: fmtMins(summitStart), title: "Park & Walk to Viewpoint", desc: "Roll up cab windows (monkeys!) and remember your parking spot." },
+        { id: "twilight", time: "6:15 AM", title: "First Light / Blue Hour", desc: "Claim a front-row spot along Sunrise Point for the cloud-carpet glow.", pill: { text: "Golden", cls: "pill-key" } },
+        { id: "sunrise", time: "6:38 AM", title: "Sunrise Peak", desc: "Official Dec 25 sunrise at Nandi Hills. Stay 20–30 min as the valley lights up!", pill: { text: "Highlight", cls: "pill-key" }, highlight: true },
+        { id: "explore", time: "7:15 AM", title: "Explore Top Sights", desc: "Tipu's Drop, Tipu's Summer Residence & Yoga Nandeeshwara Temple." },
+        { id: "descent", time: "8:30 AM", title: "Start Descent", desc: "Leaving before 9:00 AM beats peak uphill holiday traffic.", pill: { text: "Cab", cls: "pill-cab" } },
+        { id: "breakfast", time: "9:15 AM", title: `Breakfast — ${state.breakfastStop}`, desc: "Hearty post-sunrise breakfast & coffee before city traffic.", pill: { text: "Food", cls: "pill-food" } },
+        { id: "return", time: "11:15 AM", title: "Back in Bengaluru", desc: "Includes 60–90 min buffer for holiday return traffic.", pill: { text: "Done", cls: "pill-cab" } }
+      ];
+    }
+
+    function renderTimeline() {
+      const container = document.getElementById("timeline");
+      const steps = buildSteps();
+      container.innerHTML = "";
+      let doneCount = 0;
+
+      steps.forEach(step => {
+        const isDone = !!state.doneSteps[step.id];
+        if (isDone) doneCount++;
+        const el = document.createElement("div");
+        el.className = `step${step.highlight ? " highlight" : ""}${isDone ? " done" : ""}`;
+        const pillHtml = step.pill ? `<span class="pill ${step.pill.cls}">${step.pill.text}</span>` : "";
+        el.innerHTML = `
+          <div class="step-time">${step.time}</div>
+          <input type="checkbox" class="step-check" data-step="${step.id}" ${isDone ? "checked" : ""} />
+          <div>
+            <div class="step-title">${step.title} ${pillHtml}</div>
+            <div class="step-desc">${step.desc}</div>
+          </div>
+        `;
+        container.appendChild(el);
+      });
+
+      document.getElementById("progressText").textContent = `${doneCount} / ${steps.length} done`;
+      document.getElementById("progressFill").style.width = `${Math.round((doneCount / steps.length) * 100)}%`;
+
+      container.querySelectorAll(".step-check").forEach(cb => {
+        cb.addEventListener("change", () => {
+          state.doneSteps[cb.dataset.step] = cb.checked;
+          saveState();
+          renderTimeline();
+        });
+      });
+    }
+
+    /* MAP */
+    function initOrUpdateMap() {
+      const area = PICKUP_AREAS[state.pickupArea] || PICKUP_AREAS.mg_road;
+      const allStops = [
+        { id: "pickup", name: `Pickup: ${area.name}`, lat: area.lat, lng: area.lng, desc: `Depart at ${fmtMins(parseHHMM(state.pickupTime))} (~${state.driveMins} min to base).` },
+        ...FIXED_STOPS
+      ];
+
+      document.getElementById("fullRouteLink").href =
+        `https://www.google.com/maps/dir/?api=1&origin=${area.lat},${area.lng}&destination=13.3702,77.6835&waypoints=13.3827,77.6845|13.2683,77.7215&travelmode=driving`;
+
+      const grid = document.getElementById("stopsGrid");
+      grid.innerHTML = "";
+      allStops.forEach((s, idx) => {
+        const card = document.createElement("div");
+        card.className = "stop-card";
+        card.innerHTML = `
+          <h4>${idx + 1}. ${s.name}</h4>
+          <p>${s.desc}</p>
+          <div class="stop-actions">
+            <button class="stop-link" data-idx="${idx}">Focus Pin</button>
+            <a class="stop-link" href="https://www.google.com/maps/search/?api=1&query=${s.lat},${s.lng}" target="_blank" rel="noopener">↗ Google Maps</a>
+          </div>
+        `;
+        card.querySelector("button").addEventListener("click", () => {
+          if (map && markers[idx]) {
+            map.setView([s.lat, s.lng], 14);
+            markers[idx].openPopup();
+          }
+        });
+        grid.appendChild(card);
+      });
+
+      if (typeof L === "undefined") {
+        document.getElementById("map").innerHTML =
+          `<div style="padding:24px;color:var(--muted);">Map tiles require an internet connection. Use the Google Maps links below for every stop.</div>`;
+        return;
+      }
+
+      if (!map) {
+        map = L.map("map").setView([13.22, 77.66], 10);
+        L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+          attribution: "&copy; OpenStreetMap contributors"
+        }).addTo(map);
+      }
+
+      markers.forEach(m => map.removeLayer(m));
+      markers = [];
+      if (routeLine) map.removeLayer(routeLine);
+
+      allStops.forEach((s, idx) => {
+        const marker = L.marker([s.lat, s.lng])
+          .addTo(map)
+          .bindPopup(`<strong>${idx + 1}. ${s.name}</strong><br/>${s.desc}<br/><a href="https://www.google.com/maps/search/?api=1&query=${s.lat},${s.lng}" target="_blank" rel="noopener">Open in Google Maps</a>`);
+        markers.push(marker);
+      });
+
+      const lineCoords = allStops.slice(0, 6).map(s => [s.lat, s.lng]);
+      routeLine = L.polyline(lineCoords, { color: "#ff9d42", weight: 4, opacity: 0.9, dashArray: "8, 6" }).addTo(map);
+      map.fitBounds(routeLine.getBounds(), { padding: [32, 32] });
+    }
+
+    /* BUDGET TRACKER CHECKBOXES */
+    function initBudgetTracker() {
+      document.querySelectorAll(".budget-track").forEach(cb => {
+        const key = cb.dataset.bkey;
+        cb.checked = !!state.budgetPaid[key];
+        cb.addEventListener("change", () => {
+          state.budgetPaid[key] = cb.checked;
+          saveState();
+        });
+      });
+    }
+
+    function renderChecklist(targetId, items, prefix) {
+      const container = document.getElementById(targetId);
+      container.innerHTML = "";
+      items.forEach((text, i) => {
+        const key = `${prefix}_${i}`;
+        const checked = !!state.checkedItems[key];
+        const label = document.createElement("label");
+        label.className = `checklist-item${checked ? " checked" : ""}`;
+        label.innerHTML = `<input type="checkbox" ${checked ? "checked" : ""} /><span>${text}</span>`;
+        label.querySelector("input").addEventListener("change", (e) => {
+          state.checkedItems[key] = e.target.checked;
+          saveState();
+          renderChecklist(targetId, items, prefix);
+        });
+        container.appendChild(label);
+      });
+    }
+
+    function bindInputs() {
+      const bindings = [
+        ["pickupArea", () => {
+          const area = PICKUP_AREAS[state.pickupArea];
+          if (area) {
+            state.driveMins = area.mins;
+            document.getElementById("driveMins").value = area.mins;
+          }
+          renderTimeline();
+          initOrUpdateMap();
+        }],
+        ["pickupTime", () => { renderTimeline(); updateCountdowns(); initOrUpdateMap(); }],
+        ["driveMins", renderTimeline],
+        ["breakfastStop", renderTimeline],
+        ["cabType", () => {}],
+        ["cabDriver", () => {}],
+        ["cabPhone", () => {}],
+        ["cabNumber", () => {}],
+        ["pickupLocation", () => {}]
+      ];
+
+      bindings.forEach(([id, cb]) => {
+        const el = document.getElementById(id);
+        el.value = state[id];
+        el.addEventListener("input", () => {
+          state[id] = el.type === "number" ? Number(el.value) : el.value;
+          saveState();
+          cb();
+        });
+      });
+
+      document.getElementById("resetTimelineBtn").addEventListener("click", () => {
+        state.doneSteps = {};
+        saveState();
+        renderTimeline();
+      });
+
+      document.getElementById("shareBtn").addEventListener("click", async () => {
+        const areaName = PICKUP_AREAS[state.pickupArea]?.name || "Bengaluru";
+        const msg = `🌅 *Nandi Hills Sunrise Trip — Dec 25, 2026*\n• Pickup: ${fmtMins(parseHHMM(state.pickupTime))} from ${areaName}\n• Gate Opens: 6:00 AM (arrive base by 5:15–5:30 AM)\n• First Light: 6:15 AM | Sunrise: 6:38 AM\n• Breakfast: ${state.breakfastStop}\n• Budget Guide: 4 pax (Sedan) ~₹4,400 (₹1,100/ea) | 5 pax (SUV) ~₹5,520 (₹1,104/ea)\n• Reminders: Steel bottles (no plastic!), warm jacket, cash+UPI`;
+        try {
+          await navigator.clipboard.writeText(msg);
+          showToast("WhatsApp summary copied!");
+        } catch {
+          showToast("Could not copy automatically");
+        }
+      });
+    }
+
+    // Tabs
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(`tab-${btn.dataset.tab}`).classList.add("active");
+        if (btn.dataset.tab === "map") {
+          setTimeout(() => {
+            initOrUpdateMap();
+            if (map) map.invalidateSize();
+          }, 80);
+        }
+      });
+    });
+
+    bindInputs();
+    renderTimeline();
+    renderChecklist("list-pack", PACK_ITEMS, "pack");
+    renderChecklist("list-prep", PREP_ITEMS, "prep");
+    initBudgetTracker();
+    updateCountdowns();
+    setInterval(updateCountdowns, 1000);
+  </script>
+</body>
+</html>
