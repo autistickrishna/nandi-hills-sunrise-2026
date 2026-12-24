@@ -536,19 +536,9 @@
     <section id="tab-itinerary" class="panel active">
       <div class="card">
         <div class="controls-bar">
-          <div class="field" style="max-width: 190px;">
-            <label for="pickupArea">Bengaluru Pickup Area</label>
-            <select id="pickupArea">
-              <option value="mojo_kingsford">Mojo Campus Kingsford, Shanti Nagar (~80 min)</option>
-              <option value="mg_road">MG Road / Central (~75 min)</option>
-              <option value="indiranagar">Indiranagar (~80 min)</option>
-              <option value="koramangala">Koramangala (~90 min)</option>
-              <option value="hsr">HSR Layout (~95 min)</option>
-              <option value="electronic_city">Electronic City (~110 min)</option>
-              <option value="whitefield">Whitefield (~85 min)</option>
-              <option value="hebbal">Hebbal (~55 min)</option>
-              <option value="malleshwaram">Malleshwaram (~70 min)</option>
-            </select>
+          <div class="field" style="max-width: 240px;">
+            <label for="pickupArea">Pickup Location (Confirmed)</label>
+            <input type="text" id="pickupAreaLabel" value="Mojo Campus Kingsford, Shanti Nagar" readonly style="opacity:0.9;cursor:default;" />
           </div>
           <div class="field" style="max-width: 150px;">
             <label for="pickupTime">Pickup Time</label>
@@ -1026,15 +1016,6 @@
 
     function bindInputs() {
       const bindings = [
-        ["pickupArea", () => {
-          const area = PICKUP_AREAS[state.pickupArea];
-          if (area) {
-            state.driveMins = area.mins;
-            document.getElementById("driveMins").value = area.mins;
-          }
-          renderTimeline();
-          initOrUpdateMap();
-        }],
         ["pickupTime", () => { renderTimeline(); updateCountdowns(); initOrUpdateMap(); }],
         ["driveMins", renderTimeline],
         ["breakfastStop", renderTimeline],
